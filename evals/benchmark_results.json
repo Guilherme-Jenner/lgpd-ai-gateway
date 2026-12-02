@@ -1,0 +1,526 @@
+{
+  "privacy-filter-br (holdout 8000-10000)": {
+    "lgpd-guard light": {
+      "hidden_pct": {
+        "ADDRESS": 84.3,
+        "CEP": 99.1,
+        "CNH": 84.8,
+        "CNPJ": 100.0,
+        "CPF": 99.9,
+        "CPF (invalid)": 0.0,
+        "DATE": 14.9,
+        "EMAIL": 99.8,
+        "PERSON": 91.2,
+        "PHONE": 99.9,
+        "PIS": 93.7,
+        "RG": 89.0
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 82.5,
+      "false_alarm_pct": null,
+      "median_ms": 2.9
+    },
+    "lgpd-guard spacy": {
+      "hidden_pct": {
+        "ADDRESS": 84.3,
+        "CEP": 99.1,
+        "CNH": 84.8,
+        "CNPJ": 100.0,
+        "CPF": 99.9,
+        "CPF (invalid)": 0.0,
+        "DATE": 14.9,
+        "EMAIL": 99.8,
+        "PERSON": 98.4,
+        "PHONE": 99.9,
+        "PIS": 93.7,
+        "RG": 89.0
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 84.5,
+      "false_alarm_pct": null,
+      "median_ms": 23.04
+    },
+    "lgpd-guard strict": {
+      "hidden_pct": {
+        "ADDRESS": 88.2,
+        "CEP": 99.1,
+        "CNH": 84.8,
+        "CNPJ": 100.0,
+        "CPF": 99.9,
+        "CPF (invalid)": 0.0,
+        "DATE": 14.9,
+        "EMAIL": 99.8,
+        "PERSON": 98.7,
+        "PHONE": 99.9,
+        "PIS": 93.7,
+        "RG": 89.0
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 84.8,
+      "false_alarm_pct": null,
+      "median_ms": 23.2
+    },
+    "tarja": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "CEP": 83.5,
+        "CNH": 100.0,
+        "CNPJ": 100.0,
+        "CPF": 99.9,
+        "CPF (invalid)": 0.0,
+        "DATE": 0.0,
+        "EMAIL": 0.0,
+        "PERSON": 0.0,
+        "PHONE": 76.5,
+        "PIS": 99.3,
+        "RG": 0.0
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 0.1,
+      "false_alarm_pct": null,
+      "median_ms": 4.73
+    },
+    "presidio pt": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "CEP": 3.0,
+        "CNH": 23.8,
+        "CNPJ": 8.3,
+        "CPF": 18.5,
+        "CPF (invalid)": 0.0,
+        "DATE": 100.0,
+        "EMAIL": 99.4,
+        "PERSON": 94.1,
+        "PHONE": 76.7,
+        "PIS": 23.4,
+        "RG": 1.9
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 11.4,
+      "false_alarm_pct": null,
+      "median_ms": 36.91
+    },
+    "presidio pt + BR": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "CEP": 54.7,
+        "CNH": 18.1,
+        "CNPJ": 100.0,
+        "CPF": 99.9,
+        "CPF (invalid)": 0.0,
+        "DATE": 100.0,
+        "EMAIL": 99.4,
+        "PERSON": 94.1,
+        "PHONE": 76.7,
+        "PIS": 14.4,
+        "RG": 0.0
+      },
+      "counts": {
+        "ADDRESS": 255,
+        "CEP": 1377,
+        "CNH": 105,
+        "CNPJ": 1077,
+        "CPF": 1324,
+        "CPF (invalid)": 1,
+        "DATE": 710,
+        "EMAIL": 1744,
+        "PERSON": 2766,
+        "PHONE": 1758,
+        "PIS": 457,
+        "RG": 365
+      },
+      "docs_without_leak_pct": 37.6,
+      "false_alarm_pct": null,
+      "median_ms": 27.48
+    }
+  },
+  "pii-br-synthetic (test)": {
+    "lgpd-guard light": {
+      "hidden_pct": {
+        "ADDRESS": 100.0,
+        "CNPJ": 100.0,
+        "CPF": 100.0,
+        "DATE_OF_BIRTH": 100.0,
+        "EMAIL": 100.0,
+        "PERSON": 97.1,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 34.3,
+      "false_alarm_pct": 2.0,
+      "median_ms": 1.04
+    },
+    "lgpd-guard spacy": {
+      "hidden_pct": {
+        "ADDRESS": 100.0,
+        "CNPJ": 100.0,
+        "CPF": 100.0,
+        "DATE_OF_BIRTH": 100.0,
+        "EMAIL": 100.0,
+        "PERSON": 100.0,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 34.9,
+      "false_alarm_pct": 2.2,
+      "median_ms": 10.41
+    },
+    "lgpd-guard strict": {
+      "hidden_pct": {
+        "ADDRESS": 100.0,
+        "CNPJ": 100.0,
+        "CPF": 100.0,
+        "DATE_OF_BIRTH": 100.0,
+        "EMAIL": 100.0,
+        "PERSON": 100.0,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 34.9,
+      "false_alarm_pct": 15.4,
+      "median_ms": 9.99
+    },
+    "tarja": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "CNPJ": 100.0,
+        "CPF": 100.0,
+        "DATE_OF_BIRTH": 0.0,
+        "EMAIL": 0.0,
+        "PERSON": 0.0,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 0.6,
+      "false_alarm_pct": 19.6,
+      "median_ms": 1.62
+    },
+    "presidio pt": {
+      "hidden_pct": {
+        "ADDRESS": 1.0,
+        "CNPJ": 0.0,
+        "CPF": 0.1,
+        "DATE_OF_BIRTH": 100.0,
+        "EMAIL": 5.1,
+        "PERSON": 100.0,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 1.2,
+      "false_alarm_pct": 74.5,
+      "median_ms": 14.36
+    },
+    "presidio pt + BR": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "CNPJ": 100.0,
+        "CPF": 100.0,
+        "DATE_OF_BIRTH": 100.0,
+        "EMAIL": 5.1,
+        "PERSON": 100.0,
+        "PHONE": 0.0
+      },
+      "counts": {
+        "ADDRESS": 1578,
+        "CNPJ": 1601,
+        "CPF": 1603,
+        "DATE_OF_BIRTH": 1621,
+        "EMAIL": 1560,
+        "PERSON": 1613,
+        "PHONE": 1628
+      },
+      "docs_without_leak_pct": 7.2,
+      "false_alarm_pct": 75.0,
+      "median_ms": 12.59
+    }
+  },
+  "corpus-synthetic-lgpd": {
+    "lgpd-guard light": {
+      "hidden_pct": {
+        "PERSON": 49.9
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 39.8,
+      "false_alarm_pct": null,
+      "median_ms": 16.09
+    },
+    "lgpd-guard spacy": {
+      "hidden_pct": {
+        "PERSON": 83.8
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 68.9,
+      "false_alarm_pct": null,
+      "median_ms": 85.78
+    },
+    "lgpd-guard strict": {
+      "hidden_pct": {
+        "PERSON": 85.4
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 71.8,
+      "false_alarm_pct": null,
+      "median_ms": 85.8
+    },
+    "tarja": {
+      "hidden_pct": {
+        "PERSON": 0.0
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 0.0,
+      "false_alarm_pct": null,
+      "median_ms": 14.38
+    },
+    "presidio pt": {
+      "hidden_pct": {
+        "PERSON": 76.1
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 59.2,
+      "false_alarm_pct": null,
+      "median_ms": 119.5
+    },
+    "presidio pt + BR": {
+      "hidden_pct": {
+        "PERSON": 76.1
+      },
+      "counts": {
+        "PERSON": 507
+      },
+      "docs_without_leak_pct": 59.2,
+      "false_alarm_pct": null,
+      "median_ms": 111.05
+    }
+  },
+  "nym-pii (portuguese, validation)": {
+    "lgpd-guard light": {
+      "hidden_pct": {
+        "ADDRESS": 21.8,
+        "BIRTH": 85.7,
+        "EMAIL": 99.0,
+        "PERSON": 52.4,
+        "PHONE": 73.5
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 36.6,
+      "false_alarm_pct": null,
+      "median_ms": 1.68
+    },
+    "lgpd-guard spacy": {
+      "hidden_pct": {
+        "ADDRESS": 22.8,
+        "BIRTH": 85.7,
+        "EMAIL": 99.0,
+        "PERSON": 93.4,
+        "PHONE": 73.5
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 53.9,
+      "false_alarm_pct": null,
+      "median_ms": 13.94
+    },
+    "lgpd-guard strict": {
+      "hidden_pct": {
+        "ADDRESS": 31.7,
+        "BIRTH": 85.7,
+        "EMAIL": 99.0,
+        "PERSON": 97.7,
+        "PHONE": 73.5
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 59.4,
+      "false_alarm_pct": null,
+      "median_ms": 13.93
+    },
+    "tarja": {
+      "hidden_pct": {
+        "ADDRESS": 0.0,
+        "BIRTH": 0.0,
+        "EMAIL": 0.0,
+        "PERSON": 0.0,
+        "PHONE": 36.0
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 0.0,
+      "false_alarm_pct": null,
+      "median_ms": 1.71
+    },
+    "presidio pt": {
+      "hidden_pct": {
+        "ADDRESS": 15.8,
+        "BIRTH": 92.4,
+        "EMAIL": 93.9,
+        "PERSON": 95.1,
+        "PHONE": 69.1
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 47.6,
+      "false_alarm_pct": null,
+      "median_ms": 19.46
+    },
+    "presidio pt + BR": {
+      "hidden_pct": {
+        "ADDRESS": 15.8,
+        "BIRTH": 92.4,
+        "EMAIL": 93.9,
+        "PERSON": 95.1,
+        "PHONE": 48.5
+      },
+      "counts": {
+        "ADDRESS": 101,
+        "BIRTH": 105,
+        "EMAIL": 99,
+        "PERSON": 349,
+        "PHONE": 136
+      },
+      "docs_without_leak_pct": 40.2,
+      "false_alarm_pct": null,
+      "median_ms": 18.15
+    }
+  }
+}

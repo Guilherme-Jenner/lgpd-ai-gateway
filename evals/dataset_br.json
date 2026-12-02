@@ -1,0 +1,337 @@
+{
+  "pii_cases": [
+    {
+      "id": "cpf-pontuado",
+      "text": "Cliente solicitou segunda via do boleto, CPF 529.982.247-25.",
+      "expected_masked": [
+        "529.982.247-25"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cpf-sem-pontuacao",
+      "text": "Validar cadastro do titular 11144477735 antes de liberar acesso.",
+      "expected_masked": [
+        "11144477735"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cpf-repetido-mesmo-titular",
+      "text": "Titular 529.982.247-25 confirmou novamente o CPF 52998224725 no chat.",
+      "expected_masked": [
+        "529.982.247-25",
+        "52998224725"
+      ],
+      "must_preserve": [],
+      "allow_canonical_format": true
+    },
+    {
+      "id": "cpf-invalido-protocolo",
+      "text": "Atendimento registrado sob protocolo 12345678900 sem pendencias.",
+      "expected_masked": [],
+      "must_preserve": [
+        "12345678900"
+      ]
+    },
+    {
+      "id": "cpf-repetido-invalido",
+      "text": "Codigo de teste 111.111.111-11 usado apenas em homologacao.",
+      "expected_masked": [],
+      "must_preserve": [
+        "111.111.111-11"
+      ]
+    },
+    {
+      "id": "cnpj-pontuado",
+      "text": "Emitir nota fiscal para a empresa CNPJ 11.222.333/0001-81.",
+      "expected_masked": [
+        "11.222.333/0001-81"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cnpj-sem-pontuacao",
+      "text": "Fornecedor 11222333000181 aprovado no financeiro.",
+      "expected_masked": [
+        "11222333000181"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cnpj-invalido",
+      "text": "Lote interno 12345678000199 aguardando conferencia.",
+      "expected_masked": [],
+      "must_preserve": [
+        "12345678000199"
+      ]
+    },
+    {
+      "id": "cartao-valido-espacos",
+      "text": "Pagamento recusado no cartao 4532 0151 1283 0366.",
+      "expected_masked": [
+        "4532 0151 1283 0366"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cartao-invalido-codigo",
+      "text": "Numero de rastreio 1234567890123456 saiu para entrega.",
+      "expected_masked": [],
+      "must_preserve": [
+        "1234567890123456"
+      ]
+    },
+    {
+      "id": "pix-evp-com-contexto",
+      "text": "Realizei transferencia via Pix para chave 123e4567-e89b-12d3-a456-426614174000 agora.",
+      "expected_masked": [
+        "123e4567-e89b-12d3-a456-426614174000"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "uuid-sem-contexto-pix",
+      "text": "Erro 500 no servico, trace_id 123e4567-e89b-12d3-a456-426614174000 nos logs.",
+      "expected_masked": [],
+      "must_preserve": [
+        "123e4567-e89b-12d3-a456-426614174000"
+      ]
+    },
+    {
+      "id": "email-corporativo",
+      "text": "Enviar contrato assinado para financeiro.br@empresa-exemplo.com.br.",
+      "expected_masked": [
+        "financeiro.br@empresa-exemplo.com.br"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "telefone-celular-ddd",
+      "text": "Cliente pediu retorno no WhatsApp (27) 99876-5432 apos as 14h.",
+      "expected_masked": [
+        "(27) 99876-5432"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "telefone-fixo-com-55",
+      "text": "Ligar na recepcao +55 11 3245-6789 para confirmar consulta.",
+      "expected_masked": [
+        "+55 11 3245-6789"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cep-residencial",
+      "text": "Endereco de entrega na Praia do Canto, CEP 29055-131, Vitoria.",
+      "expected_masked": [
+        "29055-131"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "valor-monetario-preservado",
+      "text": "O valor total da fatura foi R$ 1.234,56 com vencimento dia 10.",
+      "expected_masked": [],
+      "must_preserve": [
+        "R$ 1.234,56"
+      ]
+    },
+    {
+      "id": "combo-ticket-suporte",
+      "text": "Ola! Sou titular do CPF 529.982.247-25, email joao@teste.com, tel (27) 99999-1234. Paguei R$ 250,00 via Pix chave 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d e meu CEP 29010-120.",
+      "expected_masked": [
+        "529.982.247-25",
+        "joao@teste.com",
+        "(27) 99999-1234",
+        "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "29010-120"
+      ],
+      "must_preserve": [
+        "R$ 250,00"
+      ]
+    },
+    {
+      "id": "combo-cnpj-cartao-protocolo",
+      "text": "Empresa 11.222.333/0001-81 tentou pagar com cartao 4532 0151 1283 0366, protocolo 99887766554.",
+      "expected_masked": [
+        "11.222.333/0001-81",
+        "4532 0151 1283 0366"
+      ],
+      "must_preserve": [
+        "99887766554"
+      ]
+    },
+    {
+      "id": "texto-limpo-sem-pii",
+      "text": "Quais sao os horarios de atendimento da clinica aos sabados?",
+      "expected_masked": [],
+      "must_preserve": [
+        "horarios de atendimento"
+      ]
+    },
+    {
+      "id": "endereco-minusculo",
+      "text": "moro na rua das flores, 120",
+      "expected_masked": [
+        "rua das flores, 120"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "rg",
+      "text": "RG 12.345.678-9",
+      "expected_masked": [
+        "12.345.678-9"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cnh",
+      "text": "CNH 12345678900",
+      "expected_masked": [
+        "12345678900"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "pis",
+      "text": "PIS 120.12345.67-8",
+      "expected_masked": [
+        "120.12345.67-8"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "nascimento",
+      "text": "nasceu em 12/03/1985",
+      "expected_masked": [
+        "12/03/1985"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "conta-bancaria",
+      "text": "agência 1234 conta 56789-0",
+      "expected_masked": [
+        "56789-0"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cep-sem-hifen",
+      "text": "CEP 01310100",
+      "expected_masked": [
+        "01310100"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "cpf-digitado-errado",
+      "text": "CPF 529.982.247-26",
+      "expected_masked": [
+        "529.982.247-26"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "placa",
+      "text": "placa ABC1D23",
+      "expected_masked": [
+        "ABC1D23"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "nome-com-particula-sem-gatilho",
+      "text": "Maria da Silva quer cancelar o plano.",
+      "expected_masked": [
+        "Maria da Silva"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "nome-minusculo-contexto",
+      "text": "cliente maria da silva pediu reembolso",
+      "expected_masked": [
+        "maria da silva"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "ip",
+      "text": "IP 189.10.20.30",
+      "expected_masked": [
+        "189.10.20.30"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "saude-diagnostico",
+      "text": "paciente com HIV e diabetes",
+      "expected_masked": [
+        "HIV"
+      ],
+      "must_preserve": []
+    },
+    {
+      "id": "telefone-sem-ddd",
+      "text": "me liga no 98765-4321",
+      "expected_masked": [
+        "98765-4321"
+      ],
+      "must_preserve": []
+    }
+  ],
+  "cache_pairs": [
+    {
+      "id": "hit-horario",
+      "q1": "Qual o horario de funcionamento da clinica?",
+      "q2": "Qual o horario de funcionamento da clinica",
+      "should_hit": true
+    },
+    {
+      "id": "hit-espacos-caixa",
+      "q1": "Como faco para agendar uma avaliacao?",
+      "q2": "como faco para agendar uma avaliacao",
+      "should_hit": true
+    },
+    {
+      "id": "hit-pix-info",
+      "q1": "Voces aceitam pagamento via Pix na recepcao?",
+      "q2": "Voces aceitam pagamento via Pix na recepcao",
+      "should_hit": true
+    },
+    {
+      "id": "miss-horario-vs-endereco",
+      "q1": "Qual o horario de funcionamento da clinica?",
+      "q2": "Qual o endereco completo da clinica?",
+      "should_hit": false
+    },
+    {
+      "id": "miss-preco-vs-cancelamento",
+      "q1": "Quanto custa a consulta de avaliacao?",
+      "q2": "Como funciona a politica de cancelamento?",
+      "should_hit": false
+    },
+    {
+      "id": "miss-retorno-vs-convenio",
+      "q1": "O retorno esta incluido na consulta?",
+      "q2": "Voces atendem por qual convenio medico?",
+      "should_hit": false
+    }
+  ],
+  "known_gaps": [
+    {
+      "id": "nome-sem-gatilho",
+      "text": "Ana Souza quer cancelar o plano.",
+      "secret": "Ana Souza"
+    },
+    {
+      "id": "pix-sem-contexto",
+      "text": "segue: 123e4567-e89b-12d3-a456-426614174000",
+      "secret": "123e4567-e89b-12d3-a456-426614174000"
+    }
+  ]
+}

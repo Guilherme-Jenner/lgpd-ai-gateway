@@ -1,0 +1,53 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway
+      POSTGRES_DB: gateway
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway"]
+      interval: 5s
+      retries: 10
+  api:
+    build:
+      context: .
+      args:
+        SPACY_MODEL: ${SPACY_MODEL:-}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://gateway:gateway@db:5432/gateway
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-2}
+    expose: ["8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+  proxy:
+    build: ./proxy
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+      RATE_LIMIT_RPS: ${RATE_LIMIT_RPS:-10r/s}
+      RATE_LIMIT_BURST: ${RATE_LIMIT_BURST:-20}
+      CONN_LIMIT_PER_IP: ${CONN_LIMIT_PER_IP:-30}
+      TRUSTED_PROXY_CIDR: ${TRUSTED_PROXY_CIDR:-127.0.0.1/32}
+      TLS_SAN: ${TLS_SAN:-DNS:localhost,IP:127.0.0.1}
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:80"
+      - "127.0.0.1:${HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on: [api]
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    environment:
+      OPENAI_API_BASE_URL: http://api:8000/v1
+      OPENAI_API_KEY: ${GATEWAY_API_KEY:?defina GATEWAY_API_KEY no .env}
+      ENABLE_OLLAMA_API: "false"
+    ports: ["127.0.0.1:3000:8080"]
+    volumes: [webui:/app/backend/data]
+    depends_on: [api]
+volumes:
+  pgdata:
+  webui:

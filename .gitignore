@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.idea/
+.vscode/
+certs/*.pem
+certs/*.key
+certs/*.crt
+backups/
