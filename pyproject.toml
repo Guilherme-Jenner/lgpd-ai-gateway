@@ -34,3 +34,6 @@ dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 include = ["lgpd_guard*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
