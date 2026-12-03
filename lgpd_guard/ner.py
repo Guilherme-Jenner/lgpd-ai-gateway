@@ -61,8 +61,8 @@ _ROLE = (
     r"benefici[aá]ri[oa]|favorecid[oa]|pagador(?:a)?|correntista|solicitante|segurad[oa]|"
     r"destinat[aá]ri[oa]|remetente|comprador(?:a)?|vendedor(?:a)?|respons[aá]vel"
 )
-# Field separator, also in Markdown and tables: "Nome: ", "**Nome:** ", "| Nome | "
-_FIELD_SEP = rf"[*_]{{0,3}}{SP}{{0,2}}[:|=][*_|\s]{{0,6}}"
+# Field separator, also in Markdown, tables, and JSON: "Nome: ", "**Nome:** ", "| Nome | ", '"cliente": "'
+_FIELD_SEP = rf"[\"'*_]{{0,3}}{SP}{{0,2}}[:|=][\"'*_|\s]{{0,6}}"
 _EMPHASIS = r"[*_]{0,3}"
 
 _LOWER_WORD = rf"{_NOT_NAME}{_STOP}[{_LOW}]{{2,30}}{_END}"

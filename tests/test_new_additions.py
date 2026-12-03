@@ -54,9 +54,12 @@ class _SpyLlm:
 
 
 def test_numeric_json_masking_in_content_and_tool_calls() -> None:
-    protector = BrPiiProtector()
+    protector = BrPiiProtector(enable_ner=True)
     msgs = [
-        ChatMessage(role="user", content='{"cpf": 52998224725, "idade": 30}'),
+        ChatMessage(
+            role="user",
+            content='Analise: {"cliente": "Carlos Eduardo Mendes", "cpf": 52998224725, "idade": 30}',
+        ),
         ChatMessage(
             role="assistant",
             content=None,
@@ -71,10 +74,10 @@ def test_numeric_json_masking_in_content_and_tool_calls() -> None:
     ]
     masked, mapping, detections = protector.mask_messages(msgs)
 
-    content_obj = json.loads(masked[0].content or "{}")
-    assert content_obj["cpf"] == "<CPF_1>"
-    assert content_obj["idade"] == 30
-    assert isinstance(content_obj["idade"], int)
+    assert "Carlos Eduardo Mendes" not in (masked[0].content or "")
+    assert "<PERSON_1>" in (masked[0].content or "")
+    assert "<CPF_1>" in (masked[0].content or "")
+    assert '"idade": 30' in (masked[0].content or "")
 
     tc_obj = json.loads(masked[1].tool_calls[0].arguments)
     assert tc_obj["rg"] == "<RG_1>"
