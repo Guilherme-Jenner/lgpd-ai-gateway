@@ -21,6 +21,38 @@ def _try_parse_json_container(raw: str) -> dict[str, Any] | list[Any] | None:
     return parsed if isinstance(parsed, (dict, list)) else None
 
 
+def _split_embedded_json(raw: str) -> list[tuple[bool, Any]]:
+    """Split text into plain-text segments and embedded JSON object/array segments."""
+    decoder = json.JSONDecoder()
+    segments: list[tuple[bool, Any]] = []
+    pos = 0
+    length = len(raw)
+    while pos < length:
+        next_obj = raw.find("{", pos)
+        next_arr = raw.find("[", pos)
+        candidates = [i for i in (next_obj, next_arr) if i != -1]
+        if not candidates:
+            break
+        idx = min(candidates)
+        try:
+            parsed, end_idx = decoder.raw_decode(raw, idx)
+        except ValueError:
+            segments.append((False, raw[pos : idx + 1]))
+            pos = idx + 1
+            continue
+        if isinstance(parsed, (dict, list)) and parsed:
+            if idx > pos:
+                segments.append((False, raw[pos:idx]))
+            segments.append((True, parsed))
+            pos = end_idx
+        else:
+            segments.append((False, raw[pos:end_idx]))
+            pos = end_idx
+    if pos < length:
+        segments.append((False, raw[pos:]))
+    return segments
+
+
 def _collect_json_texts(
     node: Any, key: str | None, out: list[str]
 ) -> None:
@@ -31,7 +63,7 @@ def _collect_json_texts(
         for item in node:
             _collect_json_texts(item, key, out)
     elif isinstance(node, str):
-        out.append(node)
+        out.append(f"{key}: {node}" if key else node)
     elif isinstance(node, int) and not isinstance(node, bool):
         prefix = f"{key}: " if key else ""
         out.append(f"{prefix}{node}")
@@ -45,7 +77,11 @@ def _rebuild_json(
     if isinstance(node, list):
         return [_rebuild_json(item, key, it) for item in node]
     if isinstance(node, str):
-        return next(it)
+        prefix = f"{key}: " if key else ""
+        masked = next(it)
+        if not prefix:
+            return masked
+        return masked[len(prefix) :] if masked.startswith(prefix) else node
     if isinstance(node, int) and not isinstance(node, bool):
         prefix = f"{key}: " if key else ""
         original = f"{prefix}{node}"
@@ -68,12 +104,28 @@ class BrPiiProtector(_CoreBrPiiProtector):
 
         for msg in messages:
             if isinstance(msg.content, str):
-                parsed = _try_parse_json_container(msg.content)
-                if parsed is not None:
-                    _collect_json_texts(parsed, None, texts)
-                    content_rebuilders.append(
-                        lambda it, p=parsed: json.dumps(_rebuild_json(p, None, it), ensure_ascii=False)
-                    )
+                segments = _split_embedded_json(msg.content)
+                if any(is_json for is_json, _ in segments):
+                    for is_json, seg in segments:
+                        if is_json:
+                            _collect_json_texts(seg, None, texts)
+                        else:
+                            texts.append(seg)
+
+                    def _rebuild_mixed(
+                        it: Iterator[str], segs: list[tuple[bool, Any]] = segments
+                    ) -> str:
+                        parts: list[str] = []
+                        for is_json, seg in segs:
+                            if is_json:
+                                parts.append(
+                                    json.dumps(_rebuild_json(seg, None, it), ensure_ascii=False)
+                                )
+                            else:
+                                parts.append(next(it))
+                        return "".join(parts)
+
+                    content_rebuilders.append(_rebuild_mixed)
                 else:
                     texts.append(msg.content)
                     content_rebuilders.append(lambda it: next(it))

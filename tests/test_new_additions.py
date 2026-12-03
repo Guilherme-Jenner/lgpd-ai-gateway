@@ -58,11 +58,16 @@ def test_numeric_json_masking_in_content_and_tool_calls() -> None:
     msgs = [
         ChatMessage(
             role="user",
-            content='Analise: {"cliente": "Carlos Eduardo Mendes", "cpf": 52998224725, "idade": 30}',
+            content=(
+                "Analise este payload:\n"
+                '{"cliente": "Carlos Eduardo Mendes", "cpf": 52998224725, '
+                '"cep": "01310-100", "pix": "550e8400-e29b-41d4-a716-446655440000", '
+                '"valor_total": 349.90}'
+            ),
         ),
         ChatMessage(
             role="assistant",
-            content=None,
+            content="1. **Endereço completo do cliente:** logradouro, número, bairro, município e UF.",
             tool_calls=(
                 ToolCall(
                     id="tc-1",
@@ -74,10 +79,18 @@ def test_numeric_json_masking_in_content_and_tool_calls() -> None:
     ]
     masked, mapping, detections = protector.mask_messages(msgs)
 
-    assert "Carlos Eduardo Mendes" not in (masked[0].content or "")
-    assert "<PERSON_1>" in (masked[0].content or "")
-    assert "<CPF_1>" in (masked[0].content or "")
-    assert '"idade": 30' in (masked[0].content or "")
+    masked_content = masked[0].content or ""
+    json_part = masked_content[masked_content.index("{") :]
+    parsed = json.loads(json_part)
+    assert parsed["cliente"] == "<PERSON_1>"
+    assert parsed["cpf"] == "<CPF_1>"
+    assert parsed["cep"] == "<CEP_1>"
+    assert parsed["pix"] == "<PIX_EVP_1>"
+    assert parsed["valor_total"] == 349.9
+
+    # False positive regression: common field words after "cliente:** " must not become <PERSON>.
+    assert "logradouro" in (masked[1].content or "")
+    assert "<PERSON_" not in (masked[1].content or "")
 
     tc_obj = json.loads(masked[1].tool_calls[0].arguments)
     assert tc_obj["rg"] == "<RG_1>"

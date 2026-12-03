@@ -41,7 +41,9 @@ _STOP = (
     r"fatura|boleto|nota|conta|completo|social|civil|fantasia|m[aã]e|pai|usu[aá]ri[oa]|"
     r"consumidor(?:a)?|cliente|paciente|titular|funcion[aá]ri[oa]|colaborador(?:a)?|"
     r"contratad[oa]|benefici[aá]ri[oa]|favorecid[oa]|pagador(?:a)?|correntista|solicitante|"
-    r"segurad[oa]|destinat[aá]ri[oa]|remetente|comprador(?:a)?|vendedor(?:a)?|respons[aá]vel)\b)"
+    r"segurad[oa]|destinat[aá]ri[oa]|remetente|comprador(?:a)?|vendedor(?:a)?|respons[aá]vel|"
+    r"logradouro|bairro|munic[ií]pio|cidade|estado|uf|endere[cç]o|descri[cç][aã]o|c[oó]digo|"
+    r"quantidade|unidade|itens|item|forma|meio|tipo)\b)"
 )
 
 
@@ -81,7 +83,7 @@ _ROLE_QUAL = (
 # "Cliente: João" / "nome: carlos eduardo" / "**NOME COMPLETO:** JOÃO PEREIRA"
 _FIELD = re.compile(
     rf"\b(?i:nome(?:(?:{SP}|_)(?:completo|d[oa](?:{SP}|_)\w{{1,20}}))?|(?:{_ROLE})(?:{SP}{_ROLE_QUAL}){{0,2}})"
-    rf"{_FIELD_SEP}({_any_case(0)}|{_name(_LOWER_WORD, 'd[aeo]s?', '{0,3}')})"
+    rf"{_FIELD_SEP}({_any_case(0)}|{_name(_LOWER_WORD, 'd[aeo]s?', '{1,3}')})"
 )
 # "De: Ana Souza": could be a department, so at least two words.
 _HEADER = re.compile(
